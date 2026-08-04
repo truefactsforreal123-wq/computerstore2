@@ -72,7 +72,6 @@ export function DealHero() {
 
           <div className="deal-screen-copy">
             <span className="deal-discount">{deal.discount}</span>
-            <h1 id="deal-title">{deal.title}<br /><em>{deal.accent}</em></h1>
             <p>{deal.description}</p>
             <div className="deal-pricing">
               <strong>{formatPrice(product.price)}</strong>
@@ -97,7 +96,7 @@ export function DealHero() {
               <span><ShieldCheck size={17} aria-hidden="true" /> ضمان سنتين</span>
             </div>
             <div className="deal-slider-controls" aria-label="التنقل بين العروض">
-              <button type="button" onClick={showPrevious} aria-label="العرض السابق"><ArrowRight size={18} aria-hidden="true" /></button>
+              <button type="button" onClick={showPrevious} aria-label="العرض السابق"><ArrowLeft size={18} aria-hidden="true" /></button>
               <div className="deal-dots">
                 {deals.map((item, index) => (
                   <button
@@ -111,7 +110,7 @@ export function DealHero() {
                 ))}
               </div>
               <span>٠{active + 1} / ٠{deals.length}</span>
-              <button type="button" onClick={showNext} aria-label="العرض التالي"><ArrowLeft size={18} aria-hidden="true" /></button>
+              <button type="button" onClick={showNext} aria-label="العرض التالي"><ArrowRight size={18} aria-hidden="true" /></button>
             </div>
           </div>
         </div>
