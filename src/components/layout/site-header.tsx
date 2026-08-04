@@ -51,13 +51,14 @@ export function SiteHeader() {
               <kbd>⌘ ك</kbd>
             </Link>
             <button
-              className="icon-button theme-button"
+              className="theme-switch"
               type="button"
               onClick={toggleTheme}
               aria-label={theme === "light" ? "تفعيل الوضع الأسود" : "تفعيل الوضع الأبيض"}
               title={theme === "light" ? "الوضع الأسود" : "الوضع الأبيض"}
             >
               {theme === "light" ? <Moon size={18} aria-hidden="true" /> : <Sun size={18} aria-hidden="true" />}
+              <span>{theme === "light" ? "الوضع الليلي" : "الوضع النهاري"}</span>
             </button>
             <Link className="icon-button counted-icon" href="/compare" aria-label={`المقارنة، ${compareIds.length} منتجات`}>
               <Scale size={18} strokeWidth={1.8} aria-hidden="true" />
@@ -96,6 +97,11 @@ export function SiteHeader() {
             <Link href="/wishlist" onClick={closeMobile}>المفضلة <span>{wishlistIds.length}</span></Link>
             <Link href="/account" onClick={closeMobile}>حسابي</Link>
           </nav>
+          <button className="mobile-theme-row" type="button" onClick={toggleTheme}>
+            <span>شكل الموقع</span>
+            <strong>{theme === "light" ? "حوّله للوضع الليلي" : "حوّله للوضع النهاري"}</strong>
+            {theme === "light" ? <Moon size={17} aria-hidden="true" /> : <Sun size={17} aria-hidden="true" />}
+          </button>
           <div className="mobile-search-note">
             <Search size={16} aria-hidden="true" />
             <span>استخدم البحث للوصول إلى جهازك بسرعة</span>

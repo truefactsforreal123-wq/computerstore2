@@ -12,10 +12,10 @@ export function WishlistView() {
 
   return (
     <main id="main-content" className="simple-page wishlist-page">
-      <section className="simple-page-hero"><div className="site-container"><span className="eyebrow">مساحتك المحفوظة / ٠٣</span><h1>أشياء أعجبتك.<br /><em>تنتظرك هنا.</em></h1><p>احفظ ما يعجبك الآن، وعد إليه حين تكون جاهزاً.</p></div></section>
+      <section className="simple-page-hero"><div className="site-container"><span className="eyebrow">الحاجات اللي عجبتك</span><h1>اختياراتك محفوظة.<br /><em>ارجع لها وقت ما تحب.</em></h1><p>دوس على القلب جنب أي منتج، وهتلاقيه مستنيك هنا.</p></div></section>
       <section className="simple-page-content content-section"><div className="site-container">
-        {savedProducts.length > 0 ? <div className="product-grid">{savedProducts.map((product) => product && <ProductCard key={product.id} product={product} />)}</div> : <div className="state-card"><span className="state-icon"><Heart size={25} aria-hidden="true" /></span><span className="eyebrow">لا توجد منتجات بعد</span><h2>قائمتك تنتظر<br /><em>أول إضافة.</em></h2><p>اضغط رمز القلب على أي منتج ليبقى قريباً منك.</p><Link className="button button-dark" href="/products"><span>استكشف المنتجات</span><ArrowLeft size={17} aria-hidden="true" /></Link></div>}
-        <div className="wishlist-note"><span className="eyebrow">اقتراح نواة</span><p>لا تعرف من أين تبدأ؟ <Link href="/products">ابدأ بالأكثر طلباً</Link>، ثم استخدم المقارنة عندما تضيق الخيارات.</p></div>
+        {savedProducts.length > 0 ? <div className="product-grid">{savedProducts.map((product) => product && <ProductCard key={product.id} product={product} />)}</div> : <div className="state-card"><span className="state-icon"><Heart size={25} aria-hidden="true" /></span><span className="eyebrow">لسه مفيش حاجة هنا</span><h2>أول اختيار<br /><em>مستنيك.</em></h2><p>دوس علامة القلب على أي منتج عشان تحفظه وترجع له بعدين.</p><Link className="button button-dark" href="/products"><span>شوف المنتجات</span><ArrowLeft size={17} aria-hidden="true" /></Link></div>}
+        <div className="wishlist-note"><span className="eyebrow">اقتراح مننا</span><p>مش عارف تبدأ منين؟ <Link href="/products">شوف الأكثر طلباً</Link>، وبعدها قارن لما الخيارات تقل.</p></div>
       </div></section>
     </main>
   );

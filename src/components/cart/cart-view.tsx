@@ -3,7 +3,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { useState } from "react";
-import { ArrowLeft, Check, Minus, Plus, Tag, Trash2, Truck, Store } from "lucide-react";
+import { ArrowLeft, Check, Minus, Plus, ShoppingBag, Tag, Trash2, Truck, Store } from "lucide-react";
 import { getProductById } from "@/data/products";
 import { useStore } from "@/context/store-context";
 import { formatPrice, cx } from "@/lib/utils";
@@ -20,15 +20,15 @@ export function CartView() {
   if (cart.length === 0) {
     return (
       <main id="main-content" className="simple-page cart-page">
-        <section className="simple-page-hero"><div className="site-container"><span className="eyebrow">سلتك / ٠٤</span><h1>لا شيء هنا<br /><em>حتى الآن.</em></h1><p>المنتجات التي تختارها ستجدها هنا، جاهزة للخطوة التالية.</p></div></section>
-        <section className="simple-page-content content-section"><div className="site-container"><div className="state-card"><span className="state-icon"><ShoppingBagIcon /></span><span className="eyebrow">السلة فارغة</span><h2>أضف شيئاً<br /><em>يستحق مكانه.</em></h2><p>تصفح اختياراتنا أو ابدأ من الأجهزة الأكثر طلباً.</p><Link className="button button-dark" href="/products"><span>تصفح المنتجات</span><ArrowLeft size={17} aria-hidden="true" /></Link></div></div></section>
+        <section className="simple-page-hero"><div className="site-container"><span className="eyebrow">سلتك</span><h1>لسه فاضية.<br /><em>نبدأ بإيه؟</em></h1><p>أي حاجة تختارها هتظهر هنا وتفضل محفوظة لحد ما تكون جاهز.</p></div></section>
+        <section className="simple-page-content content-section"><div className="site-container"><div className="state-card"><span className="state-icon"><ShoppingBag size={25} aria-hidden="true" /></span><span className="eyebrow">مفيش منتجات دلوقتي</span><h2>اختار حاجة<br /><em>تفرق معاك.</em></h2><p>ابدأ بالأكثر طلباً، أو افتح الأقسام وشوف اللي يناسب استخدامك.</p><Link className="button button-dark" href="/products"><span>شوف المنتجات</span><ArrowLeft size={17} aria-hidden="true" /></Link></div></div></section>
       </main>
     );
   }
 
   return (
     <main id="main-content" className="cart-page filled-cart-page">
-      <section className="simple-page-hero compact-hero"><div className="site-container"><span className="eyebrow">سلتك / ٠٤</span><h1>اختياراتك،<br /><em>في مكان واحد.</em></h1></div></section>
+      <section className="simple-page-hero compact-hero"><div className="site-container"><span className="eyebrow">سلتك</span><h1>الحاجات اللي اخترتها،<br /><em>كلها هنا.</em></h1></div></section>
       <section className="cart-content content-section"><div className="site-container cart-layout">
         <div className="cart-items-column">
           <div className="cart-items-heading"><h2>المنتجات <span>{cartCount}</span></h2><Link href="/products">متابعة التسوق <ArrowLeft size={15} aria-hidden="true" /></Link></div>
@@ -43,7 +43,7 @@ export function CartView() {
         </div>
 
         <aside className="order-summary" aria-label="ملخص الطلب">
-          <span className="eyebrow">ملخص الطلب</span><h2>جاهز تقريباً.</h2>
+          <span className="eyebrow">ملخص الطلب</span><h2>فاضل خطوة.</h2>
           <div className="fulfillment-options"><button className={cx(fulfillment === "shipping" && "is-selected")} type="button" onClick={() => setFulfillment("shipping")}><Truck size={18} aria-hidden="true" /><span><strong>توصيل للعنوان</strong><small>{shipping === 0 ? "مجاني" : formatPrice(250)}</small></span></button><button className={cx(fulfillment === "pickup" && "is-selected")} type="button" onClick={() => setFulfillment("pickup")}><Store size={18} aria-hidden="true" /><span><strong>استلام من الفرع</strong><small>مجاني — القاهرة الجديدة</small></span></button></div>
           <div className="coupon-field"><Tag size={16} aria-hidden="true" /><input value={coupon} onChange={(event) => setCoupon(event.target.value)} placeholder="رمز الخصم" aria-label="رمز الخصم" /><button type="button" onClick={() => setCouponApplied(Boolean(coupon.trim()))}>تطبيق</button></div>
           {couponApplied && <div className="coupon-success"><Check size={14} aria-hidden="true" /> خصم ١٠٪ مطبق على طلبك</div>}
@@ -55,8 +55,4 @@ export function CartView() {
       </div></section>
     </main>
   );
-}
-
-function ShoppingBagIcon() {
-  return <span className="empty-bag-drawn" aria-hidden="true">⌑</span>;
 }

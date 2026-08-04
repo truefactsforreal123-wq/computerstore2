@@ -40,9 +40,9 @@ export default function HomePage() {
       <section className="featured-section content-section" aria-labelledby="featured-title">
         <div className="site-container">
           <SectionHeading
-            eyebrow="مختارات نواة"
-            title="قطع لها سبب."
-            description="منتجات نعرف لماذا نرشحها، لا منتجات نريد فقط أن نعرضها."
+            eyebrow="إحنا بنرشّح دول"
+            title="حاجات جرّبناها ونثق فيها."
+            description="مش بنعرض المنتج عشان موجود عندنا. بنعرضه لما يكون فعلاً اختيار كويس مقابل سعره."
             href="/products"
             linkLabel="كل المنتجات"
           />
@@ -55,11 +55,11 @@ export default function HomePage() {
       <section className="compare-promo content-section" id="compare-hint" aria-labelledby="compare-promo-title">
         <div className="site-container compare-promo-inner">
           <div className="compare-promo-copy">
-            <span className="eyebrow">أداة القرار</span>
-            <h2 id="compare-promo-title">المواصفات كثيرة.<br /><em>قرارك لا يجب أن يكون.</em></h2>
-            <p>ضع حتى أربعة أجهزة جنباً إلى جنب. سنرتب لك الفروقات التي تستحق الانتباه، ونترك الباقي في مكانه.</p>
+            <span className="eyebrow">قارن براحتك</span>
+            <h2 id="compare-promo-title">المواصفات كتير.<br /><em>القرار مش لازم يبقى صعب.</em></h2>
+            <p>حط لحد أربع أجهزة جنب بعض، وإحنا هنوضّح لك الفروق اللي تهم فعلاً من غير كلام تقني مالوش لازمة.</p>
             <Link className="button button-light" href="/compare">
-              <span>افتح المقارنة</span>
+              <span>ابدأ المقارنة</span>
               <ArrowLeft size={17} aria-hidden="true" />
             </Link>
           </div>
@@ -87,15 +87,15 @@ export default function HomePage() {
       <section className="service-section content-section" aria-labelledby="service-title">
         <div className="site-container">
           <SectionHeading
-            eyebrow="لماذا نواة؟"
-            title="التقنية أسهل حين تجد من يشرحها."
-            description="نحن هنا قبل الشراء وبعده."
+            eyebrow="ليه نواة؟"
+            title="شراء الكمبيوتر المفروض يبقى أسهل من كده."
+            description="عشان كده إحنا معاك قبل ما تشتري وبعد ما الجهاز يوصل."
           />
           <div className="service-grid" id="service-title">
-            <div className="service-card"><span className="service-icon"><Cpu size={22} aria-hidden="true" /></span><span className="service-number">٠١</span><h3>اختيار بلا تخمين</h3><p>مواصفات واضحة، ومقارنة صادقة، وترشيح مبني على استخدامك لا على أعلى سعر.</p></div>
-            <div className="service-card"><span className="service-icon"><Gauge size={22} aria-hidden="true" /></span><span className="service-number">٠٢</span><h3>جودة نختبرها</h3><p>كل تجميعة تمر على اختبارات ضغط وحرارة قبل أن تغادرنا، لتصل وتعمل من أول لحظة.</p></div>
-            <div className="service-card"><span className="service-icon"><Truck size={22} aria-hidden="true" /></span><span className="service-number">٠٣</span><h3>تصل بالطريقة التي تناسبك</h3><p>شحن آمن إلى بابك أو استلام محلي سريع، مع تحديثات واضحة في كل خطوة.</p></div>
-            <div className="service-card"><span className="service-icon"><ShieldCheck size={22} aria-hidden="true" /></span><span className="service-number">٠٤</span><h3>دعم بعد أن تصل</h3><p>فريق عربي يرد عليك بإنسانية، لا بنسخ ولصق. لأن الجهاز بداية العلاقة وليس نهايتها.</p></div>
+            <div className="service-card"><span className="service-icon"><Cpu size={22} aria-hidden="true" /></span><span className="service-number">٠١</span><h3>نرشّح لك اللي يناسبك</h3><p>قول لنا استخدامك وميزانيتك، وهتاخد ترشيح واضح من غير ما نزقّك ناحية الأغلى.</p></div>
+            <div className="service-card"><span className="service-icon"><Gauge size={22} aria-hidden="true" /></span><span className="service-number">٠٢</span><h3>بنجرب قبل ما نشحن</h3><p>كل تجميعة بتعدّي على اختبار ضغط وحرارة، عشان تفتح الكرتونة وتبدأ على طول.</p></div>
+            <div className="service-card"><span className="service-icon"><Truck size={22} aria-hidden="true" /></span><span className="service-number">٠٣</span><h3>توصيل لكل مصر</h3><p>تغليف آمن، متابعة واضحة، واستلام من فرع القاهرة الجديدة لو ده أسهل ليك.</p></div>
+            <div className="service-card"><span className="service-icon"><ShieldCheck size={22} aria-hidden="true" /></span><span className="service-number">٠٤</span><h3>بنكمل معاك بعد البيع</h3><p>لو وقفت معاك حاجة، هتكلم شخص فاهم جهازك، مش رد آلي حافظ سطرين.</p></div>
           </div>
         </div>
       </section>
@@ -103,10 +103,10 @@ export default function HomePage() {
       <section className="new-arrivals-section content-section" aria-labelledby="new-title">
         <div className="site-container">
           <SectionHeading
-            eyebrow="وصل حديثاً"
-            title="أشياء جديدة لمساحتك."
+            eyebrow="لسه واصل"
+            title="جديد يستاهل تبص عليه."
             href="/products?sort=newest"
-            linkLabel="شاهد الجديد"
+            linkLabel="شوف الجديد"
           />
           <div className="product-grid product-grid-new">
             {newProducts.slice(0, 4).map((product) => <ProductCard key={product.id} product={product} />)}
@@ -117,9 +117,9 @@ export default function HomePage() {
       <section className="home-endcap" aria-label="دعوة للتسوق">
         <div className="home-endcap-pattern" aria-hidden="true" />
         <div className="site-container home-endcap-inner">
-          <span className="eyebrow">جاهز للخطوة التالية؟</span>
-          <h2>خلّ مساحتك<br /><em>تتكلم عنك.</em></h2>
-          <Link className="button button-light" href="/products"><span>ابدأ من هنا</span><ArrowLeft size={17} aria-hidden="true" /></Link>
+          <span className="eyebrow">جاهز تختار؟</span>
+          <h2>خلّي جهازك<br /><em>على مقاسك.</em></h2>
+          <Link className="button button-light" href="/products"><span>شوف كل المنتجات</span><ArrowLeft size={17} aria-hidden="true" /></Link>
         </div>
       </section>
     </main>

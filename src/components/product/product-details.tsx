@@ -3,7 +3,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { useState } from "react";
-import { ArrowLeft, Check, ChevronLeft, Heart, Minus, Plus, Scale, ShieldCheck, Truck } from "lucide-react";
+import { ArrowLeft, Check, ChevronLeft, Heart, Minus, Plus, Scale, ShieldCheck, ShoppingBag, Truck } from "lucide-react";
 import { useRouter } from "next/navigation";
 import { useStore } from "@/context/store-context";
 import { formatPrice, cx } from "@/lib/utils";
@@ -11,9 +11,9 @@ import type { Product } from "@/types/store";
 import { Rating } from "@/components/ui/rating";
 
 const reviews = [
-  { name: "عبدالله م.", date: "منذ أسبوعين", text: "الجهاز وصل مرتباً جداً، والأداء فعلاً كما هو مكتوب. أكثر شيء أعجبني أن التغليف كان جاداً والدعم رد بسرعة.", rating: 5 },
-  { name: "سارة ع.", date: "منذ شهر", text: "طلبته للعمل والمونتاج، وبعد أسبوعين من الاستخدام لم ألاحظ أي ارتفاع مزعج في الحرارة. اختيار موفق.", rating: 5 },
-  { name: "فيصل ر.", date: "منذ شهرين", text: "التجميعة متوازنة ولم أحتج أغير أي قطعة. أتمنى فقط خيارات ألوان أكثر للكيس.", rating: 4 },
+  { name: "أحمد م.", date: "من أسبوعين", text: "الجهاز وصل متغلف كويس جداً، شغلته ولعبت عليه من أول يوم من غير أي إعدادات معقدة. والدعم رد عليا بسرعة لما سألت عن التعريفات.", rating: 5 },
+  { name: "مريم ع.", date: "من شهر", text: "جايباه للشغل والمونتاج، وبعد أسبوعين الحرارة هادية والأداء ثابت. حسّيت إني اخترت صح.", rating: 5 },
+  { name: "كريم ر.", date: "من شهرين", text: "التجميعة متوازنة ومحتجتش أغيّر فيها حاجة. كان نفسي بس يبقى فيه ألوان أكتر للكيسة.", rating: 4 },
 ];
 
 export function ProductDetails({ product }: { product: Product }) {
@@ -75,9 +75,9 @@ export function ProductDetails({ product }: { product: Product }) {
 
               <div className={cx("detail-stock", product.stock === "low" && "is-low", product.stock === "out" && "is-out")}>
                 <span className="stock-dot" aria-hidden="true" />
-                {product.stock === "available" && "متوفر الآن — يشحن خلال ٢٤ ساعة"}
-                {product.stock === "low" && `بقي ${product.stockCount} فقط — لا تؤجل قرارك كثيراً`}
-                {product.stock === "out" && "نفد مؤقتاً — سجل لتنبيهك عند عودته"}
+                {product.stock === "available" && "متوفر دلوقتي — بيجهز للشحن خلال ٢٤ ساعة"}
+                {product.stock === "low" && `فاضل ${product.stockCount} بس — الكمية محدودة`}
+                {product.stock === "out" && "خلص مؤقتاً — سجّل وهنبلغك أول ما يرجع"}
               </div>
 
               <div className="detail-actions">
@@ -86,13 +86,13 @@ export function ProductDetails({ product }: { product: Product }) {
                   <span aria-live="polite">{quantity}</span>
                   <button type="button" onClick={increaseQuantity} aria-label="زيادة الكمية"><Plus size={16} aria-hidden="true" /></button>
                 </div>
-                <button className="button button-dark detail-add" type="button" disabled={product.stock === "out"} onClick={() => addToCart(product.id, quantity)}><span>{product.stock === "out" ? "غير متوفر" : "أضف إلى السلة"}</span><ShoppingBagIcon /></button>
+                <button className="button button-dark detail-add" type="button" disabled={product.stock === "out"} onClick={() => addToCart(product.id, quantity)}><span>{product.stock === "out" ? "مش متوفر" : "ضيف للسلة"}</span><ShoppingBag size={17} aria-hidden="true" /></button>
                 <button className={cx("button button-outline detail-save", wishlisted && "is-active")} type="button" onClick={() => toggleWishlist(product.id)} aria-pressed={wishlisted}><Heart size={18} fill={wishlisted ? "currentColor" : "none"} aria-hidden="true" /><span>{wishlisted ? "محفوظ" : "احفظ"}</span></button>
               </div>
 
               <div className="detail-compare-row">
                 <button type="button" onClick={() => toggleCompare(product.id)} aria-pressed={compared}><Scale size={16} aria-hidden="true" /><span>{compared ? "أزيل من المقارنة" : "أضف إلى المقارنة"}</span></button>
-                <Link href="/support"><span>تحتاج مساعدة في الاختيار؟</span><ArrowLeft size={15} aria-hidden="true" /></Link>
+                <Link href="/support"><span>محتاج حد يساعدك تختار؟</span><ArrowLeft size={15} aria-hidden="true" /></Link>
               </div>
 
               <div className="detail-promises">
@@ -113,7 +113,7 @@ export function ProductDetails({ product }: { product: Product }) {
 
           {activeTab === "specs" ? (
             <div className="product-info-grid">
-              <div className="spec-intro"><span className="eyebrow">التفاصيل التي تهم</span><h2>مبني على<br /><em>أساس واضح.</em></h2><p>{product.description}</p><div className="highlight-list">{product.highlights.map((highlight) => <span key={highlight}><Check size={15} aria-hidden="true" />{highlight}</span>)}</div></div>
+              <div className="spec-intro"><span className="eyebrow">المهم من غير حشو</span><h2>كل تفصيلة<br /><em>ليها سبب.</em></h2><p>{product.description}</p><div className="highlight-list">{product.highlights.map((highlight) => <span key={highlight}><Check size={15} aria-hidden="true" />{highlight}</span>)}</div></div>
               <dl className="spec-table">{Object.entries(product.specs).map(([label, value]) => <div className="spec-row" key={label}><dt>{label}</dt><dd>{value}</dd></div>)}</dl>
             </div>
           ) : (
@@ -127,14 +127,10 @@ export function ProductDetails({ product }: { product: Product }) {
 
       <section className="product-bottom-cta" aria-label="الخطوة التالية">
         <div className="site-container product-bottom-cta-inner">
-          <div><span className="eyebrow">ما زلت متردداً؟</span><h2>قارن، ثم اختر<br /><em>وأنت مطمئن.</em></h2></div>
-          <div><p>ضع هذا المنتج بجانب الخيارات الأخرى وشاهد الفرق بلغة واضحة.</p><button className="button button-light" type="button" onClick={() => { if (!compared) toggleCompare(product.id); router.push("/compare"); }}><span>قارن هذا المنتج</span><ArrowLeft size={17} aria-hidden="true" /></button></div>
+          <div><span className="eyebrow">لسه محتار؟</span><h2>قارنه بغيره<br /><em>وشوف الفرق بنفسك.</em></h2></div>
+          <div><p>حط المنتج ده جنب اختياراتك التانية، وإحنا هنرتب لك الفروق بشكل واضح.</p><button className="button button-light" type="button" onClick={() => { if (!compared) toggleCompare(product.id); router.push("/compare"); }}><span>قارن المنتج ده</span><ArrowLeft size={17} aria-hidden="true" /></button></div>
         </div>
       </section>
     </>
   );
-}
-
-function ShoppingBagIcon() {
-  return <span className="button-icon-drawn" aria-hidden="true">↙</span>;
 }

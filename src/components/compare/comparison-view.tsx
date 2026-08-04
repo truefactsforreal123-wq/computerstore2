@@ -34,8 +34,8 @@ export function ComparisonView() {
     <main id="main-content" className="compare-page">
       <section className="compare-hero">
         <div className="site-container compare-hero-inner">
-          <div><span className="eyebrow">أداة القرار / ٠٢</span><h1>قارن بوضوح.<br /><em>اختر بثقة.</em></h1></div>
-          <p>لا تعتمد على الذاكرة أو الانطباع الأول. ضع الخيارات أمامك، ودع الفروقات تتكلم.</p>
+          <div><span className="eyebrow">المقارنة</span><h1>حطّهم جنب بعض.<br /><em>والفرق هيبان.</em></h1></div>
+          <p>بدل ما تفتح عشر صفحات وتنسى كل رقم، خلّي المواصفات قدامك في مكان واحد.</p>
         </div>
       </section>
 
@@ -44,13 +44,13 @@ export function ComparisonView() {
           <div className="site-container">
             <div className="compare-empty-card">
               <span className="compare-empty-icon"><Scale size={26} aria-hidden="true" /></span>
-              <span className="eyebrow">المقارنة فارغة</span>
-              <h2>ابدأ من منتجين<br /><em>على الأقل.</em></h2>
-              <p>اضغط «قارن» على أي بطاقة منتج. سنبقي اختياراتك هنا حتى تجد الإجابة التي تناسبك.</p>
-              <Link className="button button-dark" href="/products"><span>تصفح المنتجات</span><ArrowLeft size={17} aria-hidden="true" /></Link>
+              <span className="eyebrow">لسه مفيش اختيارات</span>
+              <h2>ضيف منتجين<br /><em>ونبدأ نقارن.</em></h2>
+              <p>دوس «قارن» على أي منتج يعجبك. اختياراتك هتفضل محفوظة هنا لحد ما تاخد قرارك.</p>
+              <Link className="button button-dark" href="/products"><span>شوف المنتجات</span><ArrowLeft size={17} aria-hidden="true" /></Link>
             </div>
             <div className="compare-recommendations">
-              <div className="mini-section-heading"><span className="eyebrow">ابدأ بهذه</span><h2>منتجات تستحق المقارنة.</h2></div>
+              <div className="mini-section-heading"><span className="eyebrow">ممكن تبدأ بدول</span><h2>اختيارات ناس كتير بتقارن بينها.</h2></div>
               <div className="product-grid product-grid-compact">{recommendations.map((product) => <ProductCard key={product.id} product={product} />)}</div>
             </div>
           </div>
@@ -101,11 +101,11 @@ export function ComparisonView() {
               </table>
             </div>
 
-            <div className="comparison-note"><Check size={16} aria-hidden="true" /><span>الفروقات المميزة تساعدك على قراءة الصورة كاملة، لكن القرار الأفضل دائماً هو الذي يناسب استخدامك.</span></div>
+            <div className="comparison-note"><Check size={16} aria-hidden="true" /><span>علّمنا لك القيم المختلفة، بس افتكر إن الاختيار الصح هو اللي يناسب استخدامك وميزانيتك.</span></div>
 
             <div className="comparison-after">
-              <div><span className="eyebrow">هل تريد إضافة خيار آخر؟</span><h2>ما زال لديك مجال<br /><em>لمنتجين آخرين.</em></h2></div>
-              <Link className="button button-outline" href="/products"><span>تصفح المزيد</span><ArrowLeft size={17} aria-hidden="true" /></Link>
+              <div><span className="eyebrow">عايز تضيف اختيار تاني؟</span><h2>لسه عندك مكان<br /><em>لمنتجين كمان.</em></h2></div>
+              <Link className="button button-outline" href="/products"><span>شوف منتجات أكتر</span><ArrowLeft size={17} aria-hidden="true" /></Link>
             </div>
           </div>
         </section>

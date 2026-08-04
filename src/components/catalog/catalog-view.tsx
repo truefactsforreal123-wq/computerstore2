@@ -102,10 +102,10 @@ export function CatalogView({ initialCategory, initialSort }: CatalogViewProps) 
       <section className="catalog-hero" aria-labelledby="catalog-title">
         <div className="site-container catalog-hero-inner">
           <div>
-            <span className="eyebrow">كتالوج نواة / ٠١</span>
-            <h1 id="catalog-title">كل ما تحتاجه.<br /><em>ولا شيء زائد.</em></h1>
+            <span className="eyebrow">كل منتجات نواة</span>
+            <h1 id="catalog-title">دوّر براحتك.<br /><em>وقارن قبل ما تختار.</em></h1>
           </div>
-          <p>أجهزة ومكونات وملحقات منتقاة لمساحات العمل واللعب والإبداع.</p>
+          <p>تجميعات ولابتوبات ومكونات اخترناها عشان تلاقي اللي يناسب شغلك ولعبك وميزانيتك.</p>
         </div>
       </section>
 
@@ -146,8 +146,8 @@ export function CatalogView({ initialCategory, initialSort }: CatalogViewProps) 
           ) : (
             <div className="empty-results">
               <span className="empty-results-icon"><Search size={23} aria-hidden="true" /></span>
-              <h2>لم نجد ما تبحث عنه.</h2>
-              <p>جرّب كلمة أخرى أو أزل بعض الفلاتر، وستجد شيئاً قريباً مما تريد.</p>
+              <h2>مش لاقيين النتيجة دي.</h2>
+              <p>جرّب كلمة أبسط أو شيل فلتر من اللي اخترتهم، وغالباً هتلاقي اللي بتدور عليه.</p>
               <button className="button button-dark" type="button" onClick={clearFilters}>مسح الفلاتر</button>
             </div>
           )}

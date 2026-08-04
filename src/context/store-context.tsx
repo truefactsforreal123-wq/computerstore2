@@ -58,7 +58,11 @@ function readStored<T>(key: string, fallback: T): T {
 
   try {
     const value = window.localStorage.getItem(key);
-    return value ? (JSON.parse(value) as T) : fallback;
+    if (!value) return fallback;
+    if (key === "nawa-theme" && (value === "light" || value === "dark")) {
+      return value as T;
+    }
+    return JSON.parse(value) as T;
   } catch {
     return fallback;
   }
@@ -80,7 +84,9 @@ function useStoredValue<T>(key: string, fallback: T) {
   try {
     value = JSON.parse(rawValue) as T;
   } catch {
-    value = fallback;
+    value = key === "nawa-theme" && (rawValue === "light" || rawValue === "dark")
+      ? (rawValue as T)
+      : fallback;
   }
 
   const setValue = (next: T | ((current: T) => T)) => {
@@ -127,7 +133,7 @@ export function StoreProvider({ children }: { children: ReactNode }) {
   const addToCart = (productId: string, quantity = 1) => {
     const product = getProductById(productId);
     if (!product || product.stock === "out") {
-      showNotice("هذا المنتج غير متوفر حالياً");
+      showNotice("المنتج ده مش متوفر دلوقتي");
       return;
     }
 
@@ -142,7 +148,7 @@ export function StoreProvider({ children }: { children: ReactNode }) {
       }
       return [...current, { productId, quantity: Math.min(quantity, 10) }];
     });
-    showNotice(`أضيف «${product.shortName}» إلى السلة`);
+    showNotice(`اتضاف «${product.shortName}» للسلة`);
   };
 
   const updateQuantity = (productId: string, quantity: number) => {
@@ -159,7 +165,7 @@ export function StoreProvider({ children }: { children: ReactNode }) {
 
   const removeFromCart = (productId: string) => {
     setCart((current) => current.filter((line) => line.productId !== productId));
-    showNotice("أزيل المنتج من السلة");
+    showNotice("شيلنا المنتج من السلة");
   };
 
   const toggleWishlist = (productId: string) => {
@@ -169,7 +175,7 @@ export function StoreProvider({ children }: { children: ReactNode }) {
     setWishlistIds((current) =>
       currentlySaved ? current.filter((id) => id !== productId) : [...current, productId],
     );
-    showNotice(currentlySaved ? "أزيل من المفضلة" : "حُفظ في المفضلة");
+    showNotice(currentlySaved ? "شيلناه من المفضلة" : "حفظناه في المفضلة");
   };
 
   const toggleCompare = (productId: string) => {
@@ -179,17 +185,17 @@ export function StoreProvider({ children }: { children: ReactNode }) {
 
     if (alreadyCompared) {
       setCompareIds((current) => current.filter((id) => id !== productId));
-      showNotice("أزيل من المقارنة");
+      showNotice("شيلناه من المقارنة");
       return;
     }
 
     if (compareIds.length >= 4) {
-      showNotice("يمكنك مقارنة أربعة منتجات كحد أقصى");
+      showNotice("تقدر تقارن أربع منتجات بالكتير");
       return;
     }
 
     setCompareIds((current) => [...current, productId]);
-    showNotice("أضيف إلى المقارنة");
+    showNotice("اتضاف للمقارنة");
   };
 
   const removeFromCompare = (productId: string) => {
@@ -198,7 +204,7 @@ export function StoreProvider({ children }: { children: ReactNode }) {
 
   const clearCompare = () => {
     setCompareIds([]);
-    showNotice("أُفرغت قائمة المقارنة");
+    showNotice("فضّينا قائمة المقارنة");
   };
 
   const cartCount = cart.reduce((total, line) => total + line.quantity, 0);

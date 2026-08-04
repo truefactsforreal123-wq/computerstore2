@@ -69,14 +69,14 @@ export function ProductCard({ product }: { product: Product }) {
             aria-label={product.stock === "out" ? `${product.name} غير متوفر` : `إضافة ${product.name} إلى السلة`}
           >
             <ShoppingBag size={17} aria-hidden="true" />
-            <span>{product.stock === "out" ? "غير متوفر" : "أضف للسلة"}</span>
+            <span>{product.stock === "out" ? "مش متوفر" : "ضيف للسلة"}</span>
           </button>
         </div>
         <div className={cx("stock-note", product.stock === "low" && "is-low", product.stock === "out" && "is-out")}>
           <span className="stock-dot" aria-hidden="true" />
-          {product.stock === "available" && "متوفر للشحن والاستلام"}
-          {product.stock === "low" && `بقي ${product.stockCount} فقط`}
-          {product.stock === "out" && "نفد مؤقتاً — نبّهني عند التوفر"}
+          {product.stock === "available" && "متوفر وجاهز للشحن"}
+          {product.stock === "low" && `فاضل ${product.stockCount} بس`}
+          {product.stock === "out" && "خلص مؤقتاً — بلّغني لما يرجع"}
         </div>
       </div>
     </article>
