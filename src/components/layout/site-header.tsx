@@ -22,15 +22,6 @@ export function SiteHeader() {
 
   return (
     <>
-      <div className="announcement-bar">
-        <div className="site-container announcement-inner">
-          <span>شحن مجاني للطلبات فوق ٢٠٬٠٠٠ جنيه</span>
-          <span className="announcement-divider" aria-hidden="true" />
-          <span>توصيل لكل محافظات مصر واستلام من القاهرة</span>
-          <Link href="/support">محتاج مساعدة؟</Link>
-        </div>
-      </div>
-
       <header className="site-header">
         <div className="site-container header-inner">
           <Link className="brand-mark" href="/" aria-label="نواة، الصفحة الرئيسية" onClick={closeMobile}>
